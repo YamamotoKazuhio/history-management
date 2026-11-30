@@ -1,0 +1,65 @@
+import React from 'react';
+import { Head, Link, useForm } from '@inertiajs/react';
+
+export default function MasterEdit({ master }) {
+    const { data, setData, put, processing, errors } = useForm({
+        name: master.name || '',
+        area: master.area || '',
+    });
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        put(route('admin.destination-masters.update', master.id));
+    };
+
+    return (
+        <>
+            <Head title="社内移動先の編集" />
+            <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
+                <div className="max-w-xl mx-auto bg-white p-8 rounded-lg shadow-sm border">
+                    <h1 className="text-2xl font-bold text-gray-800 mb-6 border-b pb-3">社内移動先の編集</h1>
+
+                    <form onSubmit={handleSubmit} className="space-y-4">
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700">場所名</label>
+                            <input
+                                type="text"
+                                value={data.name}
+                                onChange={(e) => setData('name', e.target.value)}
+                                className="mt-1 block w-full border-gray-300 rounded-md shadow-sm"
+                            />
+                            {errors.name && <div className="text-red-600 text-xs mt-1">{errors.name}</div>}
+                        </div>
+
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700">エリア（建屋名・階数）</label>
+                            <input
+                                type="text"
+                                value={data.area}
+                                onChange={(e) => setData('area', e.target.value)}
+                                className="mt-1 block w-full border-gray-300 rounded-md shadow-sm"
+                            />
+                            {errors.area && <div className="text-red-600 text-xs mt-1">{errors.area}</div>}
+                        </div>
+
+                        <div className="flex justify-end gap-4 pt-4">
+                            <Link
+                                href={route('admin.destination-masters.index')}
+                                className="bg-gray-300 text-gray-700 px-4 py-2 rounded-md text-sm font-semibold hover:bg-gray-400"
+                            >
+                                キャンセル
+                            </Link>
+                            <button
+                                type="submit"
+                                disabled={processing}
+                                className="bg-indigo-600 text-white px-4 py-2 rounded-md text-sm font-semibold hover:bg-indigo-700"
+                            >
+                                更新
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </>
+    );
+}
